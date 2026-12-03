@@ -96,27 +96,20 @@ public class OrderService {
     }
 
     @Transactional
-    public Order updateStatus(Integer orderId, String newState, String paymentMethod) {
-        Order existing = orderRepository.getOrder(orderId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Pedido no encontrado con ID: " + orderId));
+    public Order updateStatus(Integer orderId, String state, String paymentMethod) {
+        Order updated = orderRepository.updateStatus(orderId, state, paymentMethod)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Pedido no encontrado con ID: " + orderId
+                ));
 
-        if (newState == null || newState.isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El estado del pedido es obligatorio");
-        }
-
-        existing.setState(newState);
-        if (paymentMethod != null && !paymentMethod.isBlank()) {
-            existing.setPaymentMethod(paymentMethod);
-        }
-
-        if ("PAGADO".equalsIgnoreCase(newState) || "CANCELADO".equalsIgnoreCase(newState)) {
-            tableRepository.getTable(existing.getTableId()).ifPresent(table -> {
+        if ("PAGADO".equalsIgnoreCase(state) || "CANCELADO".equalsIgnoreCase(state)) {
+            tableRepository.getTable(updated.getTableId()).ifPresent(table -> {
                 table.setAvailable(true);
                 tableRepository.save(table);
             });
         }
-
-        return orderRepository.save(existing);
+        return updated;
     }
 
     public boolean delete(Integer orderId) {

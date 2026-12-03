@@ -57,6 +57,9 @@ public class DishService {
         existing.setCategory(dish.getCategory());
         existing.setPrice(dish.getPrice());
         existing.setAvailable(dish.getAvailable() != null ? dish.getAvailable() : existing.getAvailable());
+        if (dish.getImageUrl() != null) {
+            existing.setImageUrl(dish.getImageUrl());
+        }
         return dishRepository.save(existing);
     }
 

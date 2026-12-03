@@ -55,4 +55,15 @@ public class PedidoRepository implements OrderRepository {
     public void delete(Integer orderId) {
         pedidoCrudRepository.deleteById(orderId);
     }
+
+    @Override
+    public Optional<Order> updateStatus(Integer orderId, String state, String paymentMethod) {
+        return pedidoCrudRepository.findById(orderId).map(pedido -> {
+            pedido.setEstado(state);
+            if (paymentMethod != null && !paymentMethod.isBlank()) {
+                pedido.setMetodoPago(paymentMethod);
+            }
+            return mapper.toOrder(pedidoCrudRepository.save(pedido));
+        });
+    }
 }

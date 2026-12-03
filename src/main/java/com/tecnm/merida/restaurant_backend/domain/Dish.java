@@ -6,6 +6,7 @@ public class Dish {
     private String category;
     private Double price;
     private Boolean available;
+    private String imageUrl;
 
     public Integer getDishId() { return dishId; }
     public void setDishId(Integer dishId) { this.dishId = dishId; }
@@ -21,4 +22,7 @@ public class Dish {
 
     public Boolean getAvailable() { return available; }
     public void setAvailable(Boolean available) { this.available = available; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }

@@ -23,6 +23,9 @@ public class Platillo {
     @Column(nullable = false)
     private Boolean disponible;
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     public Integer getIdPlatillo() { return idPlatillo; }
     public void setIdPlatillo(Integer idPlatillo) { this.idPlatillo = idPlatillo; }
 
@@ -37,4 +40,7 @@ public class Platillo {
 
     public Boolean getDisponible() { return disponible; }
     public void setDisponible(Boolean disponible) { this.disponible = disponible; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 }
